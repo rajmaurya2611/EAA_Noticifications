@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: eaa-notices-backend
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: FIREBASE_DATABASE_URL
+        sync: false
+      - key: FIREBASE_COLLECTION_PATH
+        value: version12/AKTU/circulars/documents
+      - key: FIREBASE_APP_NAME
+        value: eaa-notices-reader
+      - key: FIREBASE_SERVICE_ACCOUNT_JSON
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
