@@ -3,3 +3,4 @@ uvicorn==0.40.0
 firebase_admin==7.1.0
 pydantic==2.12.5
 python-dotenv==1.2.1
+httpx==0.28.1
